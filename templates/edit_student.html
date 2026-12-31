@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+{% include '_nav.html' %}
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="logo">✏️</div>
+        <h1>Edit Student</h1>
+        <p>Update the details and save your changes.</p>
+    </div>
+</section>
+
+<main class="container">
+    <div class="card">
+        <h2>Student #{{ student['id'] }}</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="user-form">
+            <input type="text" name="name" value="{{ student['name'] }}" placeholder="Student name" maxlength="50" required>
+            <input type="email" name="email" value="{{ student['email'] }}" placeholder="Email address" maxlength="100" required>
+            <input type="text" name="course" value="{{ student['course'] }}" placeholder="Course" maxlength="50" required>
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <p class="back-wrap"><a href="/students" class="back-link">← Cancel</a></p>
+    </div>
+</main>
+
+</body>
+</html>

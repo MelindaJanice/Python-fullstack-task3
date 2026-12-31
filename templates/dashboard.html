@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+{% include '_nav.html' %}
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="logo">🎓</div>
+        <h1>Welcome, {{ user }}</h1>
+        <p>Student Management System. This page is only for logged-in users.</p>
+    </div>
+</section>
+
+<main class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-icon blue">👤</span>
+            <div>
+                <h3>{{ user }}</h3>
+                <p>Logged in as</p>
+            </div>
+        </div>
+        <div class="stat">
+            <span class="stat-icon green">🎓</span>
+            <div>
+                <h3>{{ total }}</h3>
+                <p>Total Students</p>
+            </div>
+        </div>
+        <div class="stat">
+            <span class="stat-icon purple">🔒</span>
+            <div>
+                <h3>Active</h3>
+                <p>Session</p>
+            </div>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <h2>⚡ Quick Actions</h2>
+        <div class="dash-actions">
+            <a href="/students" class="btn-add">📋 View Students</a>
+            <a href="/add-student" class="btn-add">➕ Add Student</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>🕒 Recently Added</h2>
+            <a href="/students" class="back-link">View all →</a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in recent %}
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <span class="avatar c{{ loop.index0 % 6 }}">{{ s['name'][0]|upper }}</span>
+                                <span class="user-name">{{ s['name'] }}</span>
+                            </div>
+                        </td>
+                        <td class="email">{{ s['email'] }}</td>
+                        <td><span class="course-badge">{{ s['course'] }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="empty">
+                            <div class="empty-icon">📭</div>
+                            No students yet. Add your first student.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

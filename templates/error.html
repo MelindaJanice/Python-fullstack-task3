@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error {{ code }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="logo">⚠️</div>
+        <h1>{{ code }}</h1>
+        <p>{{ message }}</p>
+    </div>
+</section>
+
+<main class="container">
+    <div class="card auth-card text-center">
+        <h2>Something went wrong</h2>
+        <p class="muted">The page you tried to open is not available.</p>
+        <a href="/dashboard" class="btn-add">Go to dashboard</a>
+    </div>
+</main>
+
+</body>
+</html>

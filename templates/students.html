@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+{% include '_nav.html' %}
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="logo">🎓</div>
+        <h1>Students</h1>
+        <p>All student records stored in the database.</p>
+    </div>
+</section>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <div class="card-header">
+            <h2>📋 All Students ({{ students|length }})</h2>
+            <div class="header-actions">
+                <input type="text" id="search" class="search" placeholder="🔍 Search students...">
+                <a href="/add-student" class="btn-add">➕ Add Student</a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td><span class="id-pill">#{{ s['id'] }}</span></td>
+                        <td>
+                            <div class="user-cell">
+                                <span class="avatar c{{ loop.index0 % 6 }}">{{ s['name'][0]|upper }}</span>
+                                <span class="user-name">{{ s['name'] }}</span>
+                            </div>
+                        </td>
+                        <td class="email">{{ s['email'] }}</td>
+                        <td><span class="course-badge">{{ s['course'] }}</span></td>
+                        <td>
+                            <div class="actions">
+                                <a href="/edit/{{ s['id'] }}" class="btn-edit">Edit</a>
+                                <form method="POST" action="/delete/{{ s['id'] }}" onsubmit="return confirm('Delete this student?');">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            <div class="empty-icon">📭</div>
+                            No students yet. Add your first student.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    document.getElementById('search').addEventListener('input', function () {
+        var q = this.value.toLowerCase();
+        document.querySelectorAll('#studentTable tbody tr').forEach(function (row) {
+            row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>
